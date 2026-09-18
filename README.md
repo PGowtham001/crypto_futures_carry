@@ -121,6 +121,19 @@ market pays you to bet against the people demanding it.
   hurdle further.
 - **Venues:** Binance only. OKX and Bybit alt funding often differs.
 
+## Data in this repo
+
+| path | what |
+|---|---|
+| `data/funding.parquet` | every funding print, 865 USDT perps, 2020-01 → 2026-08 (2.6M rows) |
+| `data/perp_1d.parquet` | daily perp bars (00:00 UTC) |
+| `data/spot_1d.parquet` | daily spot bars, keyed by the perp they hedge, multiplier applied |
+| `data/raw/symbol_map.csv` | perp → spot ticker and contract multiplier |
+
+With these, `python -c "from perp import panel; panel.add_forward(panel.build()).to_parquet('data/panel.parquet')"`
+rebuilds the research panel (~1 min) and every script after `01` runs. The raw archive zips
+(63k files, same data) and the 130 MB panel are not committed; `data/fetch_binance.py` re-downloads the zips.
+
 ## Reproduce
 
 ```bash

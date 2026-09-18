@@ -1,5 +1,8 @@
-data/raw/
-data/*.parquet
+# data: the parsed Binance inputs are tracked; the raw archive zips (same data, 63k files)
+# and the derived panel (130 MB, over GitHub's file limit) are rebuilt by the scripts.
+data/raw/*
+!data/raw/symbol_map.csv
+data/panel.parquet
 data/fetch.log
 __pycache__/
 *.pyc
