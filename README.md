@@ -9,7 +9,7 @@ short:
   intraday liquidation risk per position-day.
 - **High funding does not predict price direction.**
 
-This is the companion to [`nse_futures_carry`](../nse_futures_carry). Both study the
+This is the companion to [`nse_futures_carry`](https://github.com/PGowtham001/nse_futures_carry). Both study the
 price of leverage: the stock-futures basis in India and the perp funding rate in crypto.
 The two markets are compared at the end.
 
